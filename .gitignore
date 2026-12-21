@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+*.whl
+*.cal
+.env
+.pytest_cache/
+
+# Local calibration data and distribution packages
+runtime/
+state/
+*.emfcal
+*.zip
+*.tar.gz
+*.exe
+*.log
+*.bundle
