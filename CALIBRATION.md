@@ -31,7 +31,25 @@ Reopen **Live CLI** for the calibrated hand. A pale **Wrist** line shows the for
 
 ## Use Squirrel EMF Studio on Windows
 
-[Squirrel EMF Studio v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.1) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
+[Squirrel EMF Studio v0.1.2](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.2) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
+
+### Change the Live Hands view
+
+The default **Skeleton (21 points)**, **Bone overlay (Atlas)** and **Sensor points** all use the current pose stream. Changing views or selecting the same view again keeps recording and tracking active.
+
+### Inspect the magnetic signal
+
+1. Stop Live Hands tracking for the glove you want to inspect. Finish any active recording and calibration.
+2. Open **串口调试** and connect that hand. Expand **磁场监测** and choose **开始监测**. This pauses pose output on that glove while you inspect the six channels. Expanding the section alone leaves tracking unchanged.
+3. Choose **停止监测** or leave the tab. Studio checks for a fresh pose frame and makes up to three attempts to restore the stream. If no frames arrive, stop and reconnect that glove in **串口调试**. Check that the frame count is advancing before resuming tracking.
+
+### Add wrist tracking after the seven finger steps
+
+If the five-finger calibration has passed and the glove still fits the same way, you can complete the wrist step later.
+
+1. In **串口调试**, change only the unused channel connected to the wrist receiver from **禁用** to **手腕**. Keep all five finger assignments unchanged. Choose **保存映射** and wait for **已保存并核对**. Skip this step if the wrist channel is already assigned.
+2. In **双手标定**, reconnect the same glove and select the same hand and local profile. Keep the input smoothing setting unchanged. Find **继续第 8 步 · 手腕** in the progress area. **开始 8 步动作标定** restarts the entire sequence.
+3. Rest the forearm on the table. Hold the wrist straight with fingers open for the reference. Follow the countdown, then bend the hand down about 30° while keeping the forearm and fingers steady. If the wrist is already calibrated, the button reads **重做第 8 步 · 手腕**.
 
 ## Import or export a calibration
 

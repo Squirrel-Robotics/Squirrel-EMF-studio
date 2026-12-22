@@ -1,8 +1,12 @@
-# Squirrel EMF SDK v0.1.1
+# Squirrel EMF Studio v0.1.2 · CLI and Python SDK v0.1.1
 
 Use the Python client to read six receiver positions per glove or track a calibrated hand as a 21-point skeleton. The client subscribes to EMF Hand CLI on the same computer. The CLI manages USB acquisition and calibration.
 
 For continuous capture at up to 120 Hz per glove, install **both CLI v0.1.1 and SDK v0.1.1**. Enable all incoming frames, open one [sensor subscription](SDK.md#read-sensors-continuously), and consume it continuously. The actual rate depends on the device and host. The 21-point skeleton has a separate solve rate.
+
+## Windows Studio v0.1.2
+
+Switch between **Skeleton (21 points)**, **Bone overlay (Atlas)** and **Sensor points** while tracking or recording. To inspect raw magnetic amplitudes, stop tracking the selected hand and open **串口调试 → 磁场监测**. Starting this diagnostic temporarily pauses pose acquisition for that glove. [Read the instructions](CALIBRATION.md#use-squirrel-emf-studio-on-windows) for restoring pose data or adding a wrist calibration after the seven finger steps.
 
 ## Downloads
 
@@ -10,13 +14,13 @@ For live Python data, download the CLI for your platform and the Python wheel. F
 
 | Download | Platform | SHA-256 |
 | --- | --- | --- |
-| [Squirrel EMF Studio v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/Squirrel-EMF-Studio-v0.1.1-Setup-x64.exe) | Windows 10 or 11 x64 | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/Squirrel-EMF-Studio-v0.1.1-Setup-x64.exe.sha256) |
+| [Squirrel EMF Studio v0.1.2](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.2/Squirrel-EMF-Studio-v0.1.2-Setup-x64.exe) | Windows 10 or 11 x64 | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.2/Squirrel-EMF-Studio-v0.1.2-Setup-x64.exe.sha256) |
 | [EMF Hand CLI v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-windows-x86_64.zip) | Windows x64 | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-windows-x86_64.zip.sha256) |
 | [EMF Hand CLI v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-linux-x86_64.tar.gz) | Ubuntu 24.04 x86_64 | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-linux-x86_64.tar.gz.sha256) |
 | [EMF Hand CLI v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-macos-arm64.tar.gz) | macOS on Apple Silicon | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-macos-arm64.tar.gz.sha256) |
 | [Squirrel EMF SDK v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf_hand_sdk-0.1.1-py3-none-any.whl) | Python 3.10+ on all three platforms | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf_hand_sdk-0.1.1-py3-none-any.whl.sha256) |
 
-[Latest release](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/latest) · [v0.1.1 release notes](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.1) · [All releases](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases) · [Python API](SDK.md) · [Calibration guide](CALIBRATION.md) · [Data streams](STREAMS.md)
+[Latest release](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/latest) · [v0.1.2 release notes](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.2) · [All releases](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases) · [Python API](SDK.md) · [Calibration guide](CALIBRATION.md) · [Data streams](STREAMS.md)
 
 The source archive contains the Python client, examples, tests and documentation. The applications use generic hand dimensions as a starting point. Calibrate your gloves before tracking a skeleton. Back up existing calibrations as `.cal` files and extract the CLI into a new folder to avoid mixing versions.
 
