@@ -33,14 +33,24 @@ def _deadline(timeout: float | None) -> float | None:
 
 
 class FrameStream(Iterator[Frame], Generic[Frame]):
-    """Keep the latest update per hand while draining a running CLI reader."""
+    """Read ordered updates or keep only the newest unread frame per hand."""
 
-    def __init__(self, command: list[str], decode: Callable[[dict], Iterable[Frame]]):
+    def __init__(
+        self,
+        command: list[str],
+        decode: Callable[[dict], Iterable[Frame]],
+        *,
+        queue_size: int | None = None,
+    ):
+        if queue_size is not None and (type(queue_size) is not int or not 1 <= queue_size <= sys.maxsize):
+            raise ValueError("queue_size must be a positive integer or None")
         self._condition = Condition()
         self._closed = False
         self._error: EMFStreamError | None = None
         self._latest: dict[Side, Frame] = {}
         self._unread: dict[Side, Frame] = {}
+        self._queue: deque[Frame] | None = deque(maxlen=queue_size) if queue_size is not None else None
+        self._dropped_frames = 0
         self._diagnostics: deque[str] = deque(maxlen=8)
         try:
             self._process = subprocess.Popen(
@@ -76,10 +86,16 @@ class FrameStream(Iterator[Frame], Generic[Frame]):
                         if self._closed:
                             return
                         self._latest[frame.side] = frame
-                        # Preserve update order between sides while discarding
-                        # intermediate frames from slow consumers.
-                        self._unread.pop(frame.side, None)
-                        self._unread[frame.side] = frame
+                        if self._queue is None:
+                            # Snapshot mode retains one unread update per side.
+                            self._unread.pop(frame.side, None)
+                            self._unread[frame.side] = frame
+                        else:
+                            # Keep draining the CLI even when the consumer falls behind.
+                            # deque evicts the oldest unread update at capacity.
+                            if len(self._queue) == self._queue.maxlen:
+                                self._dropped_frames += 1
+                            self._queue.append(frame)
                         self._condition.notify_all()
             code = self._process.wait()
             self._stderr_thread.join()
@@ -96,8 +112,20 @@ class FrameStream(Iterator[Frame], Generic[Frame]):
                 self._latest.clear()
                 self._condition.notify_all()
 
+    @property
+    def pending_frames(self) -> int:
+        """Number of unread updates across the selected hands."""
+        with self._condition:
+            return len(self._unread) if self._queue is None else len(self._queue)
+
+    @property
+    def dropped_frames(self) -> int:
+        """Cumulative unread updates evicted by this reader's bounded queue."""
+        with self._condition:
+            return self._dropped_frames
+
     def latest(self, side: Side) -> Frame | None:
-        """Return the latest snapshot for one hand without waiting."""
+        """Return the latest snapshot for one hand without waiting or consuming an update."""
         if side not in SIDES:
             raise ValueError("Choose left or right")
         with self._condition:
@@ -108,6 +136,8 @@ class FrameStream(Iterator[Frame], Generic[Frame]):
         deadline = _deadline(timeout)
         with self._condition:
             while not self._closed:
+                if self._queue:
+                    return self._queue.popleft()
                 if self._unread:
                     return self._unread.pop(next(iter(self._unread)))
                 if self._error is not None:
@@ -132,6 +162,8 @@ class FrameStream(Iterator[Frame], Generic[Frame]):
             self._closed = True
             self._latest.clear()
             self._unread.clear()
+            if self._queue is not None:
+                self._queue.clear()
             self._condition.notify_all()
         if self._process.poll() is None:
             self._process.terminate()
@@ -180,13 +212,18 @@ class EMFClient:
             launcher = [interpreter, "-s", "-X", "utf8", self.executable]
         return [*launcher, "stream", "--type", kind, "--hand", hand]
 
-    def sensors(self, hand: Hand = "both") -> FrameStream[SensorFrame]:
+    def sensors(self, hand: Hand = "both", *, queue_size: int | None = 512) -> FrameStream[SensorFrame]:
+        """Queue sensor updates in arrival order, dropping the oldest on overflow.
+
+        The capacity is shared by both hands. Use queue_size=None to retain
+        just the most recent unread update per hand, as in SDK v0.1.
+        """
         def decode(row: dict) -> Iterable[SensorFrame]:
             frame = sensor_frame(row)
             if hand == "both" or frame.side == hand:
                 yield frame
 
-        return FrameStream(self._command("sensors", hand), decode)
+        return FrameStream(self._command("sensors", hand), decode, queue_size=queue_size)
 
     def skeletons(self, hand: Hand = "both") -> FrameStream[SkeletonFrame]:
         def decode(row: dict) -> Iterable[SkeletonFrame]:
@@ -202,7 +239,7 @@ class EMFClient:
         if side not in SIDES:
             raise ValueError("Choose left or right")
         deadline = _deadline(timeout)
-        with self.sensors(side) as stream:
+        with self.sensors(side, queue_size=None) as stream:
             while True:
                 remaining = None if deadline is None else max(0.0, deadline - monotonic())
                 frame = stream.read(timeout=remaining)

@@ -20,7 +20,7 @@ For the skeleton command, first open **Live CLI** for a [calibrated hand](CALIBR
 
 ## Receiver positions
 
-`emf.sensors.v1` emits a separate record for each updated hand.
+`emf.sensors.v1` emits one record for every selected sensor frame of each connected hand. The v0.1.1 CLI delivers these records independently of display refresh. Read continuously and check sequence numbers per hand. A change to stale state also produces a record. If a reader falls too far behind, the CLI closes the stream and reports overflow. The Python client has a separate [bounded queue](SDK.md#queue-behavior).
 
 | Field | Meaning |
 | --- | --- |

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "emf-hand-sdk"
-version = "0.1"
+version = "0.1.1"
 description = "Squirrel EMF SDK for reading receiver positions and hand skeletons from EMF Hand CLI"
 readme = "SDK.md"
 requires-python = ">=3.10"

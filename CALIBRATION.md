@@ -1,11 +1,17 @@
 # Calibration and file exchange
 
-EMF Hand CLI v0.1 can stream S1–S6 positions as soon as USB acquisition is active. To read a 21-point skeleton, calibrate the hand or import a validated `.cal` file and then start **Live CLI**.
+EMF Hand CLI v0.1.1 can stream S1–S6 positions as soon as USB acquisition is active. To read a 21-point skeleton, calibrate the hand or import a validated `.cal` file and then start **Live CLI**.
+
+## Save a mapping in Windows Studio
+
+In **串口调试**, choose the correct hand and assign S1–S6. Select **保存映射** and wait for **已保存并核对**. Check the six roles in the table and in the calibration view. If saving fails, the selectors can still contain your edits. Wait for any active recording or calibration to finish, retry the save, and confirm the roles before collecting new calibration data.
+
+Studio and each extracted CLI folder keep separate USB mappings. Importing a calibration does not overwrite the CLI channel assignments. After changing finger assignments, recalibrate the hand and restart the live session. If Live CLI was already running, exit the CLI completely and reopen it from the same directory.
 
 ## Calibrate in the CLI
 
 1. [Start the CLI](README.md) and open **USB & Positions**. Confirm the hand side and check that the points move with the glove.
-2. Open **Sensor Mapping**. Assign S1–S6 to the physical fingers, wrist or **Disabled**. Check the wiring by moving one finger at a time.
+2. Open **Sensor Mapping**. Assign S1–S6 to the physical fingers, wrist or **Disabled**. Choose **Save assignments** and press Enter. Check the wiring by moving one finger at a time.
 3. Choose **Calibration (CPU)** and select the hand. Either hand can go first.
 4. Follow the countdowns. Open the hand naturally, touch the little-finger base with the thumb, then pinch each of the other four fingertips in turn. During flexion, move the four fingers first and move the thumb on its own cue. Follow the final open-hand prompt if shown.
 5. If a wrist receiver is assigned, follow **Step 8** when prompted. Rest the forearm on a table with the hand over the edge and the palm down. Start with the wrist straight and fingers open. Bend the wrist down about 30 degrees while keeping the forearm steady and the same finger shape.
@@ -25,7 +31,7 @@ Reopen **Live CLI** for the calibrated hand. A pale **Wrist** line shows the for
 
 ## Use Squirrel EMF Studio on Windows
 
-[Squirrel EMF Studio v0.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
+[Squirrel EMF Studio v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.1) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
 
 ## Import or export a calibration
 
