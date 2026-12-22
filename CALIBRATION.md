@@ -31,7 +31,25 @@ Reopen **Live CLI** for the calibrated hand. A pale **Wrist** line shows the for
 
 ## Use Squirrel EMF Studio on Windows
 
-[Squirrel EMF Studio v0.1.2](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.2) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
+[Squirrel EMF Studio v0.1.3](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.3) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
+
+### Read pinch confidence in Studio v0.1.3
+
+After the seven finger steps, review each thumb-to-finger pinch in the calibration report. The gap is the estimated distance between the fingertips. Each grade applies to that pinch.
+
+| Estimated gap | Confidence | What to check |
+|---|---|---|
+| Up to and including 12 mm | High | Verify that the fingertips meet in Live Hands. |
+| Over 12 mm and up to 16 mm | Medium | Repeat that pinch in Live Hands and check the gap. |
+| Over 16 mm | Low | Check glove fit and sensor placement. Repeat the calibration if the virtual fingers fail to meet. |
+
+A low grade alone does not reject calibration. Missing or invalid measurements can still fail validation. Sensor residuals, solver convergence, motion coverage and stability checks still apply. Five-finger fitting no longer stops automatically at 60 seconds. Wait for the result or choose **停止标定** to stop the task.
+
+### Check sensor position correction
+
+Studio checks the mounting direction using the calibrated extended hand and the S2 wrist neutral pose. The correction applies in **Live Hands** when S2 is assigned to the wrist, all five finger channels are present and both checks pass. If you completed only the seven finger steps, [add wrist tracking](#add-wrist-tracking-after-the-seven-finger-steps) to provide the neutral pose.
+
+In transmitter coordinates, finger sensors should lie on the Y ≥ Z side and S2 on the Y ≤ Z side. Before filtering and solving the skeleton, Studio corrects reversed positions. Within 5 mm of the boundary, it uses up to 100 ms of recent motion from the same connection to avoid rapid switching. This step preserves orientation quaternions and the original recorded sensor data. It does not fix incorrect wiring or channel assignments.
 
 ### Change the Live Hands view
 
