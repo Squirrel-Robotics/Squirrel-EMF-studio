@@ -31,9 +31,28 @@ Reopen **Live CLI** for the calibrated hand. A pale **Wrist** line shows the for
 
 ## Use Squirrel EMF Studio on Windows
 
-[Squirrel EMF Studio v0.1.4](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.4) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
+[Squirrel EMF Studio v0.1.5](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.5) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
 
-### Read pinch confidence in Studio v0.1.4
+### Pair a glove with Dongle52
+
+Use the NoTouch 2M glove with H7 firmware V0.1.2Y and a Dongle52 V0.1.3A receiver. Insert the receiver and connect the glove by USB. Finish any recording or calibration and stop Live Hands, serial capture and Body polling before pairing.
+
+1. Open **设备绑定** and click **刷新设备**. Select the receiver and choose **读取当前绑定**.
+2. Select the glove USB port for the correct hand. If the port has a generic USB name, check the physical L/R label. Select **读取 ID**. Preserve spaces, case and leading zeroes.
+3. Review the current and new IDs before confirming a change. Studio writes only that hand's receiver slot and reads back both slots. The glove ID stays unchanged. If a write is interrupted, read the current binding again before retrying.
+4. Complete finger and wrist calibration over USB. Start wired tracking in Live Hands for all hands you plan to use. Check that the skeleton follows your movements.
+5. Select **有线 USB** next to **Start**, choose the wireless receiver port and confirm the displayed IDs. Both hands switch together when both are tracking. Wait for ongoing wireless motion before disconnecting the glove cables. Leave the receiver plugged in.
+6. To return to wired tracking, reconnect all active gloves by USB, then select **有线 USB**. End recording before switching.
+
+### Save and reload calibrations
+
+Open **下载 → 打开下载目录 → AutoSave**. Each validated hand gets its own timestamped `.cal` file. Completing wrist calibration adds a new version with the matching wrist reference. Earlier files remain available.
+
+In **双手标定 → 读取标定文件**, choose a recent autosave or **选择文件…** to load a local file. A single-hand file changes only that hand's selection. Connect the original USB glove and check its channel mapping before starting Live Hands. **切回本机标定** returns to the local profile. To create a single file containing both hands, use **导出标定**.
+
+In Live Hands, **Input filter** controls the input smoothing for each calibrated hand. **Raw** disables input smoothing. **Responsive** and **Smooth** offer two levels of filtering. Changing this choice leaves the calibration file intact.
+
+### Read pinch confidence in Studio v0.1.5
 
 After the seven finger steps, review each thumb-to-finger pinch in the calibration report. The gap is the estimated distance between the fingertips. Each grade applies to that pinch.
 
