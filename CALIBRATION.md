@@ -31,9 +31,9 @@ Reopen **Live CLI** for the calibrated hand. A pale **Wrist** line shows the for
 
 ## Use Squirrel EMF Studio on Windows
 
-[Squirrel EMF Studio v0.1.3](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.3) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
+[Squirrel EMF Studio v0.1.4](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.4) can export a calibrated left hand, right hand or both hands in one file. Open **导出标定** and choose the required hand or pair. Use **下载 → 打开下载目录** to locate the file. Close Studio before starting the CLI so that the serial port is free.
 
-### Read pinch confidence in Studio v0.1.3
+### Read pinch confidence in Studio v0.1.4
 
 After the seven finger steps, review each thumb-to-finger pinch in the calibration report. The gap is the estimated distance between the fingertips. Each grade applies to that pinch.
 
@@ -47,9 +47,17 @@ A low grade alone does not reject calibration. Missing or invalid measurements c
 
 ### Check sensor position correction
 
-Studio checks the mounting direction using the calibrated extended hand and the S2 wrist neutral pose. The correction applies in **Live Hands** when S2 is assigned to the wrist, all five finger channels are present and both checks pass. If you completed only the seven finger steps, [add wrist tracking](#add-wrist-tracking-after-the-seven-finger-steps) to provide the neutral pose.
+With the standard glove mounting, Studio checks the position sign of each enabled channel from the first serial frame. The check follows the saved mapping. You can inspect sensor positions before calibrating the fingers or wrist. [Wrist tracking](#add-wrist-tracking-after-the-seven-finger-steps) still requires its own calibration.
 
-In transmitter coordinates, finger sensors should lie on the Y ≥ Z side and S2 on the Y ≤ Z side. Before filtering and solving the skeleton, Studio corrects reversed positions. Within 5 mm of the boundary, it uses up to 100 ms of recent motion from the same connection to avoid rapid switching. This step preserves orientation quaternions and the original recorded sensor data. It does not fix incorrect wiring or channel assignments.
+1. In **串口调试**, connect the glove on the correct side and select **传感器点**.
+2. Leave **显示分界面** checked. Select **侧看分界** to see the boundary edge-on, or **重置视角** to restore the original view.
+3. Read **距平面** in millimetres. Finger sensors should be on the positive side, the wrist on the negative side. A value near zero means the sensor is close to the plane. Hiding the overlay leaves correction enabled.
+
+The device uses y = z as its boundary. The Z-up display maps the coordinates to (x, −z, y), so the same plane appears as **Y = −Z**. Within 5 mm of the boundary, Studio uses up to 100 ms of recent movement to avoid rapid sign changes. The correction preserves the original orientation quaternions and raw recordings. Check the mounting and channel assignments if a finger still moves incorrectly.
+
+### Check the Live Hands rate
+
+The two numbers under **Input / Solve Hz** show the sensor input rate and completed skeleton solves per second, including solves with a quality warning. The separate **FPS** counter shows window refresh. At 120 Hz, incoming frames are about 8.33 ms apart. Short bursts are normally solved frame by frame. When sustained processing falls behind, Studio combines pending updates to keep the displayed pose current. A 120 Hz input does not guarantee 120 skeleton updates per second.
 
 ### Change the Live Hands view
 

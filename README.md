@@ -1,14 +1,14 @@
-# Squirrel EMF Studio v0.1.3 · CLI and Python SDK v0.1.1
+# Squirrel EMF Studio v0.1.4 · CLI and Python SDK v0.1.1
 
 Use the Python client to read six receiver positions per glove or track a calibrated hand as a 21-point skeleton. The client subscribes to EMF Hand CLI on the same computer. The CLI manages USB acquisition and calibration.
 
 For continuous capture at up to 120 Hz per glove, install **both CLI v0.1.1 and SDK v0.1.1**. Enable all incoming frames, open one [sensor subscription](SDK.md#read-sensors-continuously), and consume it continuously. The actual rate depends on the device and host. The 21-point skeleton has a separate solve rate.
 
-## Windows Studio v0.1.3
+## Windows Studio v0.1.4
 
-**Live Hands** can correct reversed sensor positions on supported gloves. The five-finger fit and the S2 wrist neutral pose must both match the mounting direction. Raw recordings preserve the original sensor readings.
+In **串口调试 → 传感器点**, use **显示分界面** to see the boundary between the finger and wrist sensors. Select **侧看分界** for a side view. On gloves with the standard mounting, Studio now checks for reversed sensor positions from the first serial frame, before calibration.
 
-The calibration report now grades each pinch as **high**, **medium** or **low** confidence. A valid gap above 16 mm triggers a warning. Other quality checks still apply. Five-finger fitting can continue past 60 seconds. Select **停止标定** to cancel. [Read the calibration and tracking guide](CALIBRATION.md#use-squirrel-emf-studio-on-windows).
+**Live Hands** now wakes up as pose frames arrive and uses accelerated hand kinematics. **Input / Solve Hz** shows incoming sensor frames and completed skeleton solves per second. The FPS counter measures display refresh. Actual solve rates depend on the computer and motion. [Check the sensor positions and tracking rate](CALIBRATION.md#check-sensor-position-correction).
 
 ## Downloads
 
@@ -16,13 +16,13 @@ For live Python data, download the CLI for your platform and the Python wheel. F
 
 | Download | Platform | SHA-256 |
 | --- | --- | --- |
-| [Squirrel EMF Studio v0.1.3](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.3/Squirrel-EMF-Studio-v0.1.3-Setup-x64.exe) | Windows 10 or 11 x64 | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.3/Squirrel-EMF-Studio-v0.1.3-Setup-x64.exe.sha256) |
+| [Squirrel EMF Studio v0.1.4](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.4/Squirrel-EMF-Studio-v0.1.4-Setup-x64.exe) | Windows 10 or 11 x64 | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.4/Squirrel-EMF-Studio-v0.1.4-Setup-x64.exe.sha256) |
 | [EMF Hand CLI v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-windows-x86_64.zip) | Windows x64 | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-windows-x86_64.zip.sha256) |
 | [EMF Hand CLI v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-linux-x86_64.tar.gz) | Ubuntu 24.04 x86_64 | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-linux-x86_64.tar.gz.sha256) |
 | [EMF Hand CLI v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-macos-arm64.tar.gz) | macOS on Apple Silicon | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf-hand-cli-v0.1.1-macos-arm64.tar.gz.sha256) |
 | [Squirrel EMF SDK v0.1.1](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf_hand_sdk-0.1.1-py3-none-any.whl) | Python 3.10+ on all three platforms | [Verify](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/download/v0.1.1/emf_hand_sdk-0.1.1-py3-none-any.whl.sha256) |
 
-[Latest release](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/latest) · [v0.1.3 release notes](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.3) · [All releases](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases) · [Python API](SDK.md) · [Calibration guide](CALIBRATION.md) · [Data streams](STREAMS.md)
+[Latest release](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/latest) · [v0.1.4 release notes](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases/tag/v0.1.4) · [All releases](https://github.com/Squirrel-Robotics/Squirrel-EMF-studio/releases) · [Python API](SDK.md) · [Calibration guide](CALIBRATION.md) · [Data streams](STREAMS.md)
 
 The source archive contains the Python client, examples, tests and documentation. The applications use generic hand dimensions as a starting point. Calibrate your gloves before tracking a skeleton. Back up existing calibrations as `.cal` files and extract the CLI into a new folder to avoid mixing versions.
 
